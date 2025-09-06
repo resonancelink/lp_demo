@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Healing Fountains | 癒しの世界</title>
+  <meta name="description" content="優しい緑の色調と噴水の光で心をととのえるヒーリングサイト" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero" role="banner">
+    <div class="hero-inner">
+      <h1 class="site-title" aria-label="Healing Fountains">Healing Fountains</h1>
+      <p class="site-subtitle">やわらかな光と水音を、こころに。</p>
+
+      <div class="fountain" aria-hidden="true">
+        <!-- 中央噴水（SVG） -->
+        <svg class="fountain-svg" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- 台座 -->
+          <ellipse cx="120" cy="170" rx="70" ry="14" fill="rgba(50, 90, 70, 0.25)" />
+          <rect x="80" y="140" width="80" height="20" rx="6" fill="#9cc7b3" />
+          <rect x="92" y="132" width="56" height="12" rx="6" fill="#bfe0cf" />
+          <!-- 受け皿 -->
+          <ellipse cx="120" cy="130" rx="60" ry="18" fill="#a9d3bf"/>
+          <ellipse cx="120" cy="128" rx="52" ry="12" fill="#d8efe4"/>
+          <!-- 中央柱 -->
+          <rect x="112" y="70" width="16" height="58" rx="8" fill="#cde7da" />
+          <!-- 水の弧（左右） -->
+          <path d="M120 75 C 80 60, 70 40, 76 28" stroke="#b2e6d3" stroke-width="3" fill="none" class="water-arc left" />
+          <path d="M120 75 C 160 60, 170 40, 164 28" stroke="#b2e6d3" stroke-width="3" fill="none" class="water-arc right" />
+          <!-- 上部ボウル -->
+          <ellipse cx="120" cy="70" rx="28" ry="10" fill="#bfe6d5"/>
+          <ellipse cx="120" cy="68" rx="22" ry="6" fill="#e5f7f0"/>
+        </svg>
+
+        <!-- 内側から湧き上がる光（CSSでアニメーション） -->
+        <div class="inner-glow" aria-hidden="true"></div>
+
+        <!-- こんこんと湧き上がる粒子（アクセシビリティ配慮のため装飾扱い） -->
+        <div class="sparkles" aria-hidden="true"></div>
+      </div>
+
+      <a class="scroll-hint" href="#sections" aria-label="コンテンツへ移動">↓</a>
+    </div>
+  </header>
+
+  <main id="sections">
+    <section class="card-grid">
+      <article class="card">
+        <h2>今日のあなたの意識チェック</h2>
+        <p>いまの呼吸の深さ、背すじの伸び、目線のやさしさに気づいてみましょう。10秒だけ目を閉じて、鼻から吸って、ゆっくり吐く。</p>
+        <ul class="checklist">
+          <li>姿勢を整える（肩を一度すとんと落とす）</li>
+          <li>スマホから視線を外す（遠くを見る）</li>
+          <li>1分だけ静けさを味わう</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>おすすめ動画</h2>
+        <div class="video-wrap">
+          <iframe class="video" src="https://www.youtube.com/embed/1ZYbU82GVz4" title="Relaxing Fountain Sounds" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <p class="caption">小さな水音に意識を預けて、目を休めましょう。</p>
+      </article>
+
+      <article class="card">
+        <h2>夢診断</h2>
+        <p>最近見た夢をメモに残してみましょう。水の夢は、感情の浄化と再生のサインかもしれません。キーワードは「色」「温度」「流れ」。</p>
+        <button class="btn" type="button" onclick="alert('今日のキーワード：みどり・やわらぎ・循環')">今日のひと言メッセージ</button>
+      </article>
+
+      <article class="card">
+        <h2>オンライン講座</h2>
+        <p>呼吸法・セルフコンパッション・スリープケアなど、やさしく学べる短いレッスンを用意しています。</p>
+        <ul class="links">
+          <li><a href="#" aria-label="呼吸法講座（準備中）">呼吸法（準備中）</a></li>
+          <li><a href="#" aria-label="セルフコンパッション講座（準備中）">セルフコンパッション（準備中）</a></li>
+          <li><a href="#" aria-label="スリープケア講座（準備中）">スリープケア（準備中）</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> Healing Fountains</small>
+  </footer>
+
+  <script>
+    // 年表示
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

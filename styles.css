@@ -1,0 +1,237 @@
+/* ===============================
+   Healing Fountains - Styles
+   =============================== */
+:root {
+  --bg-green: #bfe6d5;       /* クリームグリーン寄り */
+  --bg-deep: #7fbda7;        /* 深めのミントグリーン */
+  --bg-soft: #eaf7f1;        /* とても淡いクリームグリーン */
+  --ink: #355a4d;            /* 優しい深緑（本文） */
+  --ink-soft: #4f7a68;       /* 見出し用 */
+  --white: #ffffff;
+  --shadow: rgba(41, 73, 60, 0.12);
+  --shadow-2: rgba(41, 73, 60, 0.18);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Noto Serif JP', ui-serif, Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  line-height: 1.75;
+  background: linear-gradient(160deg, var(--bg-soft) 0%, var(--bg-green) 55%, var(--bg-deep) 120%);
+  background-attachment: fixed;
+}
+
+/* -------------------------------
+   Hero / Header with Fountain
+   ------------------------------- */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 88svh;
+  padding: 8rem 1.25rem 4rem;
+  overflow: hidden;
+}
+.hero-inner {
+  width: min(100%, 1080px);
+  text-align: center;
+  position: relative;
+}
+
+.site-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #2f5347;
+  font-size: clamp(2rem, 3.2rem + 1.5vw, 5rem);
+  margin: 0 0 0.25rem;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+}
+.site-subtitle {
+  margin: 0 0 2.5rem;
+  color: #3c6b5b;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* Fountain block */
+.fountain {
+  position: relative;
+  margin-inline: auto;
+  width: min(92vw, 720px);
+  aspect-ratio: 16/10;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 12px 24px var(--shadow));
+}
+.fountain-svg {
+  width: 90%;
+  height: auto;
+  z-index: 2;
+}
+
+/* Water arc animation (gentle flow) */
+.water-arc {
+  stroke-linecap: round;
+  stroke-dasharray: 6 10;
+  animation: flow 3.8s ease-in-out infinite;
+}
+.water-arc.right { animation-delay: 1.2s; }
+
+@keyframes flow {
+  0% { stroke-dashoffset: 0; opacity: 0.7; }
+  50% { stroke-dashoffset: 16; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.7; }
+}
+
+/* Inner glow bubbling from the center */
+.inner-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient( circle at 50% 58%, rgba(255,255,255,0.8), rgba(255,255,255,0.0) 40% ),
+    radial-gradient( circle at 50% 58%, rgba(191,230,213,0.8), rgba(191,230,213,0) 60% ),
+    radial-gradient( circle at 50% 58%, rgba(127,189,167,0.45), rgba(127,189,167,0) 75% );
+  transform: scale(0.9);
+  opacity: 0.65;
+  animation: glow-pulse 6.5s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0% { transform: scale(0.9); opacity: 0.40; }
+  30% { transform: scale(1.02); opacity: 0.75; }
+  60% { transform: scale(0.96); opacity: 0.55; }
+  100% { transform: scale(0.9); opacity: 0.40; }
+}
+
+/* Sparkles gently rising */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 50% 70%, rgba(255,255,255,0.9) 60%, transparent 61%),
+    radial-gradient(2px 2px at 46% 72%, rgba(233,255,246,0.9) 60%, transparent 61%),
+    radial-gradient(2px 2px at 54% 74%, rgba(255,255,255,0.85) 60%, transparent 61%),
+    radial-gradient(2px 2px at 48% 78%, rgba(223,255,245,0.9) 60%, transparent 61%),
+    radial-gradient(2px 2px at 52% 80%, rgba(255,255,255,0.9) 60%, transparent 61%);
+  background-repeat: no-repeat;
+  animation: float-up 7s ease-in-out infinite;
+}
+@keyframes float-up {
+  0% { transform: translateY(4%); opacity: 0.3; }
+  30% { transform: translateY(-2%); opacity: 0.7; }
+  70% { transform: translateY(-6%); opacity: 0.5; }
+  100% { transform: translateY(4%); opacity: 0.3; }
+}
+
+/* Scroll hint arrow */
+.scroll-hint {
+  display: inline-block;
+  margin-top: 1.75rem;
+  text-decoration: none;
+  color: #2f5347;
+  font-size: 1.25rem;
+  opacity: 0.7;
+  transition: transform .35s ease, opacity .35s ease;
+}
+.scroll-hint:hover { transform: translateY(2px); opacity: 1; }
+
+/* -------------------------------
+   Main sections
+   ------------------------------- */
+main { padding: 3.5rem 1.25rem 4rem; }
+
+.card-grid {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.card {
+  grid-column: span 12;
+  background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.65));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px var(--shadow);
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--ink-soft);
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.card p { margin: 0.25rem 0 0.75rem; }
+
+/* Make 2 columns on medium, 3-4 on large */
+@media (min-width: 720px) {
+  .card { grid-column: span 6; }
+}
+@media (min-width: 1100px) {
+  .card { grid-column: span 3; }
+}
+
+/* Lists and extras */
+.checklist { padding-left: 1.1em; margin: 0.5rem 0 0.25rem; }
+.checklist li { margin: 0.25rem 0; }
+
+.links { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.links li { margin: 0.4rem 0; }
+.links a { color: #2f5347; text-underline-offset: 3px; }
+.links a:hover { text-decoration: underline; }
+
+/* Video */
+.video-wrap {
+  position: relative;
+  border-radius: calc(var(--radius) - 6px);
+  overflow: hidden;
+  box-shadow: 0 8px 24px var(--shadow-2);
+  background: #cfeee0;
+}
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+}
+.caption {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 0.5rem;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1.05rem;
+  background: linear-gradient(180deg, #dff4ea, #cbeadd);
+  color: #26493d;
+  font-weight: 600;
+  box-shadow: 0 6px 16px var(--shadow);
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px var(--shadow-2); filter: brightness(1.03); }
+.btn:active { transform: translateY(0); }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2.25rem 1rem 3rem;
+  color: #2a4a40;
+  opacity: 0.85;
+}
